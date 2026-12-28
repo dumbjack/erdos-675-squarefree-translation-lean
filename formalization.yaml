@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 675: Translation Property of Squarefree Numbers'
+  description: A Lean 4 formalization of the translation property for the set of squarefree
+    numbers (Erdős Problem 675), proved via an elementary sieve and pigeonhole counting
+    argument over multiples of the product of squares of small primes.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N36
+  - 11N25
+sources:
+- title: Some unconventional problems in number theory
+  authors:
+  - Paul Erdős
+  location: Mathematics Magazine 52 (1979), no. 2, 67-70
+  type: paper
+  relationship: formalizes
+  note: Translation property for the set of squarefree numbers (Erdős Problem 675, elementary sieve variant).
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/675.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/FormalConjectures/ErdosProblems/675.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos675.erdos_675.variants.squarefree.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/FormalConjectures/ErdosProblems/675.lean
+  relationship: adapts
+  note: Adapted Erdos675.erdos_675.variants.squarefree from upstream commit eaef1164e46409d504791834b49da8428f8b0db0.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos675.erdos_675.variants.squarefree
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos675
+  statements:
+  - name: erdos_675.variants.squarefree
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/675.lean at
+      commit eaef1164e46409d504791834b49da8428f8b0db0.
